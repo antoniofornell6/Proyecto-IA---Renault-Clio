@@ -210,7 +210,7 @@
       const elapsed = previousFrameTime === 0
         ? 16
         : Math.min(frameTime - previousFrameTime, 64);
-      const interpolation = 1 - Math.exp(-elapsed / 180);
+      const interpolation = 1 - Math.exp(-elapsed / 420);
 
       previousFrameTime = frameTime;
       easedTime = easedTime === null
@@ -218,7 +218,7 @@
         : easedTime + (targetTime - easedTime) * interpolation;
 
       if (Math.abs(video.currentTime - easedTime) > 0.08) {
-        if (frameTime - previousSeekTime >= 100) {
+        if (frameTime - previousSeekTime >= 140) {
           seekPending = true;
           previousSeekTime = frameTime;
           video.currentTime = Math.max(0, easedTime);
