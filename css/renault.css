@@ -433,6 +433,23 @@ body {
   -webkit-background-clip : text;
 }
 
+.pagina--inicio .portada__edicion--escribiendo::after {
+  display : inline-block;
+  width : .08em;
+  height : .82em;
+  margin-left : .08em;
+  background : #ff8a75;
+  vertical-align : -.08em;
+  content : "";
+  animation : cursor-escritura .7s steps(1, end) infinite;
+}
+
+@keyframes cursor-escritura {
+  50% {
+    opacity : 0;
+  }
+}
+
 .portada__texto {
   max-width : 37rem;
   margin-top : 1.5rem;
@@ -727,7 +744,7 @@ body {
   z-index : 1;
   width : min(100% - 3rem, var(--ancho-contenido));
   margin-inline : auto;
-  padding-top : 1px;
+  padding-top : clamp(7rem, 10vw, 10rem);
 }
 
 .secuencia-video__contenido > .seccion {
@@ -754,6 +771,7 @@ body {
 
   .secuencia-video__contenido {
     width : min(100% - 2rem, var(--ancho-contenido));
+    padding-top : 5rem;
   }
 }
 
@@ -1735,6 +1753,7 @@ body {
 }
 
 .contenido--tecnologia {
+  --tecnologia-separacion : clamp(5.5rem, 8vw, 8.5rem);
   display : block;
   max-width : none;
   width : 100%;
@@ -1845,6 +1864,16 @@ body {
   border-radius : .35rem;
   background : rgb(32 25 39 / 82%);
   text-align : left;
+  transition : transform .35s ease, border-color .35s ease, background .35s ease, box-shadow .35s ease;
+  will-change : transform;
+}
+
+.tecnologia-metrica:hover,
+.tecnologia-hibrido__metricas article:hover {
+  transform : scale(1.025);
+  border-color : rgb(255 75 137 / 45%);
+  background : linear-gradient(135deg, rgb(255 75 137 / 18%), rgb(253 139 0 / 12%) 55%, rgb(255 184 0 / 8%));
+  box-shadow : 0 1rem 2.5rem rgb(255 75 137 / 12%);
 }
 
 .tecnologia-metrica strong {
@@ -1884,11 +1913,15 @@ body {
   width : 100%;
 }
 
+.tecnologia-ambiente img {
+  width : 100%;
+}
+
 .tecnologia-openr,
 .tecnologia-modos,
 .tecnologia-adas,
 .tecnologia-hibrido {
-  padding-block : 5.5rem;
+  padding-block : var(--tecnologia-separacion);
 }
 
 .tecnologia-openr {
@@ -1975,6 +2008,13 @@ body {
   line-height : 1.55;
 }
 
+.tecnologia-modos,
+.tecnologia-adas,
+.tecnologia-hibrido,
+.tecnologia-cta {
+  padding-inline : max(1.5rem, calc((100vw - 87rem) / 2));
+}
+
 .tecnologia-modos {
   background : var(--color-fondo);
 }
@@ -1982,6 +2022,12 @@ body {
 .tecnologia-bloque__encabezado {
   max-width : 58rem;
   margin : 0 auto 2.5rem;
+  text-align : center;
+}
+
+.tecnologia-modos .tecnologia-bloque__encabezado h2,
+.tecnologia-modos .tecnologia-bloque__encabezado > p {
+  margin-inline : auto;
   text-align : center;
 }
 
@@ -2121,6 +2167,14 @@ body {
   display : grid;
 }
 
+.tecnologia-adas__panel--sin-imagen {
+  grid-template-columns : minmax(0, 1fr);
+}
+
+.tecnologia-adas__panel--sin-imagen > div {
+  max-width : 58rem;
+}
+
 .tecnologia-adas__panel > div {
   display : flex;
   flex-direction : column;
@@ -2177,6 +2231,8 @@ body {
   border : 1px solid rgb(255 255 255 / 7%);
   border-radius : .35rem;
   background : #201927;
+  transition : transform .35s ease, border-color .35s ease, background .35s ease, box-shadow .35s ease;
+  will-change : transform;
 }
 
 .tecnologia-hibrido__metricas article > span {
@@ -2298,6 +2354,14 @@ body {
 }
 
 @media (max-width : 64rem) {
+  .contenido--tecnologia {
+    --tecnologia-separacion : clamp(4.5rem, 7vw, 6.5rem);
+  }
+
+  .tecnologia-openr {
+    gap : 3rem;
+  }
+
   .tecnologia-openr,
   .tecnologia-adas__panel,
   .tecnologia-adas__panel--activo {
@@ -2320,6 +2384,10 @@ body {
 }
 
 @media (max-width : 40rem) {
+  .contenido--tecnologia {
+    --tecnologia-separacion : 4rem;
+  }
+
   .tecnologia-hero,
   .tecnologia-openr,
   .tecnologia-modos,
@@ -2334,7 +2402,8 @@ body {
   }
 
   .tecnologia-hero__titulo {
-    font-size : 3.2rem;
+    max-width : 100%;
+    font-size : clamp(2.25rem, 10vw, 3rem);
   }
 
   .tecnologia-metricas {
@@ -2350,16 +2419,9 @@ body {
     height : 20rem;
   }
 
-  .tecnologia-openr,
-  .tecnologia-modos,
-  .tecnologia-adas,
-  .tecnologia-hibrido {
-    padding-block : 3.5rem;
-  }
-
   .tecnologia-openr {
     grid-template-columns : 1fr;
-    gap : 2rem;
+    gap : 2.25rem;
   }
 
   .tecnologia-openr__visual {
@@ -2375,6 +2437,20 @@ body {
     grid-template-columns : 1fr;
   }
 
+  .tecnologia-tarjetas,
+  .tecnologia-hibrido__metricas,
+  .tecnologia-hibrido__componentes {
+    gap : 1rem;
+  }
+
+  .tecnologia-bloque__encabezado {
+    margin-bottom : 2rem;
+  }
+
+  .tecnologia-modos__lista {
+    gap : 1rem;
+  }
+
   .tecnologia-bloque__encabezado--alineado {
     align-items : start;
     flex-direction : column;
@@ -2383,11 +2459,14 @@ body {
 
   .tecnologia-adas__tabs {
     width : 100%;
+    max-width : 100%;
+    min-width : 0;
     overflow-x : auto;
   }
 
   .tecnologia-adas__tab {
-    flex : 1 0 auto;
+    flex : 1 1 5.5rem;
+    padding-inline : .55rem;
   }
 
   .tecnologia-adas__panel,
@@ -2412,7 +2491,8 @@ body {
   }
 
   .tecnologia-cta h2 {
-    font-size : 3.1rem;
+    max-width : 100%;
+    font-size : clamp(2.35rem, 11vw, 3.1rem);
   }
 
   .tecnologia-cta > div {

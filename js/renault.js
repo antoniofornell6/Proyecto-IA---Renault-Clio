@@ -273,6 +273,73 @@
     syncMotionPreference();
   };
 
+  let startEditionTypewriters = () => {};
+
+  const initializeEditionTypewriters = () => {
+    const editions = Array.from(document.querySelectorAll('.pagina--inicio .portada__edicion'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (editions.length === 0) {
+      return;
+    }
+
+    if (reducedMotion.matches) {
+      return;
+    }
+
+    editions.forEach((edition) => {
+      const text = edition.textContent.trim();
+
+      if (!text) {
+        return;
+      }
+
+      edition.dataset.typewriterText = text;
+      edition.setAttribute('aria-label', text);
+      edition.textContent = '';
+
+      edition.dataset.typewriterReady = 'true';
+    });
+
+    const startTypewriter = (edition) => {
+      if (edition.dataset.typewriterStarted === 'true') {
+        return;
+      }
+
+      edition.dataset.typewriterStarted = 'true';
+      edition.classList.add('portada__edicion--escribiendo');
+
+      const text = edition.dataset.typewriterText || '';
+      let characterIndex = 0;
+
+      const writeNextCharacter = () => {
+        edition.textContent = text.slice(0, characterIndex + 1);
+        characterIndex += 1;
+
+        if (characterIndex < text.length) {
+          window.setTimeout(writeNextCharacter, 65);
+        } else {
+          window.setTimeout(() => {
+            edition.classList.remove('portada__edicion--escribiendo');
+            edition.removeAttribute('aria-label');
+          }, 500);
+        }
+      };
+
+      window.setTimeout(writeNextCharacter, 180);
+    };
+
+    startEditionTypewriters = () => {
+      editions.forEach((edition) => {
+        const hero = edition.closest('.portada');
+
+        if (!hero || !hero.classList.contains('portada--intro')) {
+          startTypewriter(edition);
+        }
+      });
+    };
+  };
+
   const initializeIntroVideo = () => {
     const video = document.querySelector('[data-intro-video]');
 
@@ -300,6 +367,7 @@
       hero.classList.add('portada--revelada');
       content.inert = false;
       content.removeAttribute('aria-hidden');
+      startEditionTypewriters();
     };
 
     updateHeaderHeight();
@@ -336,6 +404,7 @@
     initializeFinanceForm();
     initializeFigureReveal();
     initializeScrollVideo();
+    initializeEditionTypewriters();
     initializeIntroVideo();
   };
 

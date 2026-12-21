@@ -69,14 +69,14 @@
         <p>Ajusta respuesta del acelerador, dirección, iluminación y conducción a cada momento del viaje.</p>
       </div>
       <div class="tecnologia-modos__lista" role="group" aria-label="Modos de conducción">
-        <button class="tecnologia-modo tecnologia-modo--activo" type="button" data-modo="Sunset Horizon" data-ambiente="#ff4b89"><span>Exclusivo</span><strong>Sunset Horizon</strong><small>Magenta crepuscular y ámbar cálido.</small></button>
-        <button class="tecnologia-modo" type="button" data-modo="Sport Ocaso" data-ambiente="#ff5252"><span>Dinámico</span><strong>Sport Ocaso</strong><small>Respuesta firme con luz rojo neón.</small></button>
-        <button class="tecnologia-modo" type="button" data-modo="Eco Crepúsculo" data-ambiente="#00e5ff"><span>Eficiente</span><strong>Eco Crepúsculo</strong><small>Máxima regeneración y hasta 80% EV.</small></button>
-        <button class="tecnologia-modo" type="button" data-modo="My Sense" data-ambiente="#d3bbff"><span>A medida</span><strong>My Sense</strong><small>Presets personalizados de conducción.</small></button>
+        <button class="tecnologia-modo tecnologia-modo--activo" type="button" data-modo="Sunset Horizon" data-ambiente="#ff4b89" data-imagen="assets/sunset-horizon.png" data-imagen-alt="Habitáculo del Renault Clio con iluminación Sunset Horizon en tonos ámbar"><span>Exclusivo</span><strong>Sunset Horizon</strong><small>Magenta crepuscular y ámbar cálido.</small></button>
+        <button class="tecnologia-modo" type="button" data-modo="Sport Ocaso" data-ambiente="#ff5252" data-imagen="assets/sport-ocaso.png" data-imagen-alt="Habitáculo del Renault Clio con iluminación Sport Ocaso en tonos rojos"><span>Dinámico</span><strong>Sport Ocaso</strong><small>Respuesta firme con luz rojo neón.</small></button>
+        <button class="tecnologia-modo" type="button" data-modo="Eco Crepúsculo" data-ambiente="#00e5ff" data-imagen="assets/eco-crepusculo.png" data-imagen-alt="Habitáculo del Renault Clio con iluminación Eco Crepúsculo"><span>Eficiente</span><strong>Eco Crepúsculo</strong><small>Máxima regeneración y hasta 80% EV.</small></button>
+        <button class="tecnologia-modo" type="button" data-modo="My Sense" data-ambiente="#d3bbff" data-imagen="assets/my-sense.png" data-imagen-alt="Habitáculo del Renault Clio con iluminación personalizable My Sense"><span>A medida</span><strong>My Sense</strong><small>Presets personalizados de conducción.</small></button>
       </div>
       <div class="tecnologia-ambiente">
         <div class="tecnologia-ambiente__cabecera"><span>Ambiente activo</span><strong id="tecnologia-ambiente-nombre">Sunset Horizon</strong></div>
-        <img src="assets/renault-general.png" alt="Habitáculo Sunset Coast con iluminación ambiental" loading="lazy">
+        <img src="assets/sunset-horizon.png" alt="Habitáculo del Renault Clio con iluminación Sunset Horizon en tonos ámbar" loading="lazy">
       </div>
     </section>
 
@@ -91,15 +91,14 @@
         <button class="tecnologia-adas__tab" type="button" role="tab" aria-selected="false" data-adas="seguridad">Seguridad</button>
       </div>
       <div class="tecnologia-adas__panel tecnologia-adas__panel--activo" data-adas-panel="aparcamiento">
-        <img src="assets/renault-general.png" alt="Renault Clio con visión periférica de aparcamiento" loading="lazy">
+        <img src="assets/camara-vision.png" alt="Cámara de visión 360° para facilitar el aparcamiento del Renault Clio" loading="lazy">
         <div><p class="tecnologia-bloque__ceja">Elemento destacado</p><h3>Cámara 3D con visión 360°</h3><p>Cuatro cámaras digitales visualizan el entorno en tiempo real para facilitar maniobras y aparcamiento.</p><ul><li>4 cámaras HD</li><li>Reconstrucción 3D</li><li>Guías dinámicas</li></ul></div>
       </div>
       <div class="tecnologia-adas__panel" data-adas-panel="conduccion">
-        <img src="assets/interior-purple.png" alt="Sistema de asistencia a la conducción" loading="lazy">
+        <img src="assets/sistema-asistencia.png" alt="Sistema de asistencia a la conducción del Renault Clio" loading="lazy">
         <div><p class="tecnologia-bloque__ceja">Nivel 2 de asistencia</p><h3>Active Driver Assist</h3><p>Regula velocidad, mantiene distancia y centra el vehículo en el carril, con Stop &amp; Go en tráfico lento.</p><ul><li>Stop &amp; Go</li><li>Centrado de carril</li><li>Control adaptativo</li></ul></div>
       </div>
-      <div class="tecnologia-adas__panel" data-adas-panel="seguridad">
-        <img src="assets/consola-renault.png" alt="Seguridad activa del Renault Clio" loading="lazy">
+      <div class="tecnologia-adas__panel tecnologia-adas__panel--sin-imagen" data-adas-panel="seguridad">
         <div><p class="tecnologia-bloque__ceja">Protección activa</p><h3>Safe Exit y detección de ángulos muertos</h3><p>Monitoriza vehículos, ciclistas y peatones para prevenir aperturas peligrosas y cambios involuntarios de carril.</p><ul><li>Alerta de ángulos muertos</li><li>Seguridad ciclistas</li><li>Frenada de emergencia</li></ul></div>
       </div>
     </section>
@@ -136,6 +135,9 @@
           document.querySelectorAll('.tecnologia-modo').forEach((item) => item.classList.remove('tecnologia-modo--activo'));
           button.classList.add('tecnologia-modo--activo');
           document.getElementById('tecnologia-ambiente-nombre').textContent = button.dataset.modo;
+          const ambienteImagen = document.querySelector('.tecnologia-ambiente img');
+          ambienteImagen.src = button.dataset.imagen;
+          ambienteImagen.alt = button.dataset.imagenAlt;
         });
       });
 
