@@ -38,8 +38,6 @@
       <ol class="pasos__lista">
         <li class="pasos__item"><a class="pasos__enlace" href="#exterior">Exterior</a></li>
         <li class="pasos__item"><a class="pasos__enlace" href="#llantas">Llantas</a></li>
-        <li class="pasos__item"><a class="pasos__enlace" href="#tapiceria">Tapicería</a></li>
-        <li class="pasos__item"><a class="pasos__enlace" href="#accesorios">Accesorios</a></li>
       </ol>
     </nav>
 
@@ -50,29 +48,45 @@
           <h2 class="configuracion__titulo" id="exterior-titulo">Exterior</h2>
         </div>
         <div class="configuracion__contenido">
-          <div class="recurso-visual recurso-visual--configurador" role="img" aria-label="Vista exterior del vehículo no disponible en este proyecto">
-            <span class="recurso-visual__etiqueta">Recurso visual pendiente</span>
+          <div class="visor-exterior">
+            <button class="visor-exterior__vista-principal" type="button" data-exterior-open aria-haspopup="dialog" aria-controls="galeria-exterior" aria-label="Abrir las cuatro vistas exteriores del color seleccionado">
+              <img class="visor-exterior__imagen" src="assets/purple-perspectiva.png" alt="Renault Clio Sunset Coast en color Twilight Purple, vista en perspectiva" data-exterior-preview>
+            </button>
+            <dialog class="visor-exterior__dialogo" id="galeria-exterior" aria-labelledby="galeria-exterior-titulo" data-exterior-dialog>
+              <div class="visor-exterior__encabezado">
+                <h3 class="visor-exterior__titulo" id="galeria-exterior-titulo" data-exterior-title>Twilight Purple</h3>
+                <button class="visor-exterior__cerrar" type="button" data-exterior-close aria-label="Cerrar las vistas exteriores">Cerrar</button>
+              </div>
+              <div class="visor-exterior__carrusel" role="group" aria-roledescription="carrusel" aria-label="Vistas del color exterior seleccionado">
+                <img class="visor-exterior__imagen visor-exterior__imagen--diapositiva" src="assets/purple-perspectiva.png" alt="Renault Clio Sunset Coast Twilight Purple, vista en perspectiva" data-exterior-slide>
+                <p class="visor-exterior__estado" data-exterior-position role="status" aria-live="polite" aria-atomic="true">Vista 3 de 4: Perspectiva</p>
+                <div class="visor-exterior__controles">
+                  <button class="visor-exterior__control visor-exterior__control--anterior" type="button" data-exterior-prev aria-label="Mostrar vista anterior">Anterior</button>
+                  <button class="visor-exterior__control visor-exterior__control--siguiente" type="button" data-exterior-next aria-label="Mostrar vista siguiente">Siguiente</button>
+                </div>
+              </div>
+            </dialog>
           </div>
           <fieldset class="opciones">
             <legend class="opciones__titulo">Selecciona una opción de exterior</legend>
             <label class="opcion">
-              <input class="opcion__control" type="radio" name="config-exterior" value="exterior-1" data-config-choice="exterior">
-              <span class="opcion__muestra opcion__muestra--neutra" aria-hidden="true"></span>
+              <input class="opcion__control" type="radio" name="config-exterior" value="exterior-1" data-config-choice="exterior" data-exterior-frontal="assets/purple-frontal.png" data-exterior-perfil="assets/purple-perfil.png" data-exterior-perspectiva="assets/purple-perspectiva.png" data-exterior-posterior="assets/purple-posterior.png" checked>
+              <span class="opcion__muestra opcion__muestra--twilight-purple" aria-hidden="true"></span>
               <span class="opcion__texto">Twilight Purple - Color estrella metalizado exclusivo</span>
             </label>
             <label class="opcion">
-              <input class="opcion__control" type="radio" name="config-exterior" value="exterior-2" data-config-choice="exterior">
-              <span class="opcion__muestra opcion__muestra--neutra" aria-hidden="true"></span>
+              <input class="opcion__control" type="radio" name="config-exterior" value="exterior-2" data-config-choice="exterior" data-exterior-frontal="assets/salmon-frontal.png" data-exterior-perfil="assets/salmon-perfil.png" data-exterior-perspectiva="assets/salmon-perspectiva.png" data-exterior-posterior="assets/salmon-posterior.png">
+              <span class="opcion__muestra opcion__muestra--salmon-coral-pearl" aria-hidden="true"></span>
               <span class="opcion__texto">Salmon Coral Pearl - Salmón aperlado con reflejos crepusculares</span>
             </label>
             <label class="opcion">
-              <input class="opcion__control" type="radio" name="config-exterior" value="exterior-3" data-config-choice="exterior">
-              <span class="opcion__muestra opcion__muestra--neutra" aria-hidden="true"></span>
+              <input class="opcion__control" type="radio" name="config-exterior" value="exterior-3" data-config-choice="exterior" data-exterior-frontal="assets/coral-frontal.jpeg" data-exterior-perfil="assets/coral-perfil.jpeg" data-exterior-perspectiva="assets/coral-perspectiv.jpeg" data-exterior-posterior="assets/coral-posterior.jpeg">
+              <span class="opcion__muestra opcion__muestra--neon-coral-flame" aria-hidden="true"></span>
               <span class="opcion__texto">Neon Coral Flame - Brillo perlado de alta intensidad</span>
             </label>
             <label class="opcion">
-              <input class="opcion__control" type="radio" name="config-exterior" value="exterior-4" data-config-choice="exterior">
-              <span class="opcion__muestra opcion__muestra--neutra" aria-hidden="true"></span>
+              <input class="opcion__control" type="radio" name="config-exterior" value="exterior-4" data-config-choice="exterior" data-exterior-frontal="assets/gold-frontal.png" data-exterior-perfil="assets/gold-perfil.png" data-exterior-perspectiva="assets/gold-persepctiva.png" data-exterior-posterior="assets/gold-posterior.png">
+              <span class="opcion__muestra opcion__muestra--sunset-gold-metallic" aria-hidden="true"></span>
               <span class="opcion__texto">Sunset Gold Metallic - Reflejos dorados con base ámbar cálida</span>
             </label>
           </fieldset>
@@ -85,18 +99,19 @@
           <h2 class="configuracion__titulo" id="llantas-titulo">Llantas</h2>
         </div>
         <div class="configuracion__contenido">
-          <div class="recurso-visual recurso-visual--configurador" role="img" aria-label="Vista de las llantas no disponible en este proyecto">
-            <span class="recurso-visual__etiqueta">Recurso visual pendiente</span>
-          </div>
+          <figure class="visor-llantas recurso-visual recurso-visual--configurador">
+            <img class="visor-llantas__imagen recurso-visual__imagen" src="assets/llantas-design.jpeg" alt="Llanta diamantada de 18 pulgadas con acento cobre, vista en detalle" data-llanta-preview>
+            <figcaption class="visor-llantas__pie recurso-visual__etiqueta" data-llanta-caption>Llanta diamantada de 18 pulgadas con acento cobre</figcaption>
+          </figure>
           <fieldset class="opciones">
             <legend class="opciones__titulo">Selecciona una opción de llantas</legend>
             <label class="opcion">
-              <input class="opcion__control" type="radio" name="config-llantas" value="llantas-1" data-config-choice="llantas">
+              <input class="opcion__control" type="radio" name="config-llantas" value="llantas-1" data-config-choice="llantas" data-llanta-imagen="assets/llantas-design.jpeg" data-llanta-alt="Llanta diamantada de 18 pulgadas con acento cobre, vista en detalle" checked>
               <span class="opcion__muestra opcion__muestra--llanta" aria-hidden="true"></span>
               <span class="opcion__texto">Llanta diamantada de 18 pulgadas con acento cobre</span>
             </label>
             <label class="opcion">
-              <input class="opcion__control" type="radio" name="config-llantas" value="llantas-2" data-config-choice="llantas">
+              <input class="opcion__control" type="radio" name="config-llantas" value="llantas-2" data-config-choice="llantas" data-llanta-imagen="assets/llantas-luces.jpeg" data-llanta-alt="Llanta Sunset Coast con acabado Sunset Bronze, vista en detalle">
               <span class="opcion__muestra opcion__muestra--llanta" aria-hidden="true"></span>
               <span class="opcion__texto">Llanta Sunset Coast con acabado Sunset Bronze</span>
             </label>
@@ -104,53 +119,6 @@
         </div>
       </section>
 
-      <section class="configuracion__paso" id="tapiceria" aria-labelledby="tapiceria-titulo">
-        <div class="configuracion__encabezado">
-          <p class="configuracion__numero">03</p>
-          <h2 class="configuracion__titulo" id="tapiceria-titulo">Tapicería</h2>
-        </div>
-        <div class="configuracion__contenido">
-          <div class="recurso-visual recurso-visual--configurador" role="img" aria-label="Vista de la tapicería no disponible en este proyecto">
-            <span class="recurso-visual__etiqueta">Recurso visual pendiente</span>
-          </div>
-          <fieldset class="opciones">
-            <legend class="opciones__titulo">Selecciona una opción de tapicería</legend>
-            <label class="opcion">
-              <input class="opcion__control" type="radio" name="config-tapiceria" value="tapiceria-1" data-config-choice="tapiceria">
-              <span class="opcion__muestra opcion__muestra--tapiceria" aria-hidden="true"></span>
-              <span class="opcion__texto">Alcantara oscura con pespuntes Sunset Rose</span>
-            </label>
-            <label class="opcion">
-              <input class="opcion__control" type="radio" name="config-tapiceria" value="tapiceria-2" data-config-choice="tapiceria">
-              <span class="opcion__muestra opcion__muestra--tapiceria" aria-hidden="true"></span>
-              <span class="opcion__texto">Tapicería deportiva con fibra reciclada y relieve geométrico 3D</span>
-            </label>
-          </fieldset>
-        </div>
-      </section>
-
-      <section class="configuracion__paso" id="accesorios" aria-labelledby="accesorios-titulo">
-        <div class="configuracion__encabezado">
-          <p class="configuracion__numero">04</p>
-          <h2 class="configuracion__titulo" id="accesorios-titulo">Accesorios</h2>
-        </div>
-        <div class="configuracion__contenido">
-          <div class="recurso-visual recurso-visual--configurador" role="img" aria-label="Vista de accesorios no disponible en este proyecto">
-            <span class="recurso-visual__etiqueta">Recurso visual pendiente</span>
-          </div>
-          <fieldset class="opciones">
-            <legend class="opciones__titulo">Selecciona accesorios</legend>
-            <label class="opcion">
-              <input class="opcion__control" type="checkbox" name="config-accesorios" value="accesorio-1" data-config-choice="accesorios">
-              <span class="opcion__texto">Iluminación ambiental crepuscular</span>
-            </label>
-            <label class="opcion">
-              <input class="opcion__control" type="checkbox" name="config-accesorios" value="accesorio-2" data-config-choice="accesorios">
-              <span class="opcion__texto">Sistema de audio Bose 9 altavoces</span>
-            </label>
-          </fieldset>
-        </div>
-      </section>
     </section>
 
     <aside class="resumen" aria-labelledby="resumen-titulo">
@@ -158,8 +126,6 @@
       <dl class="resumen__lista" data-config-summary>
         <div class="resumen__fila"><dt class="resumen__etiqueta">Exterior</dt><dd class="resumen__valor" data-config-summary="exterior">Sin seleccionar</dd></div>
         <div class="resumen__fila"><dt class="resumen__etiqueta">Llantas</dt><dd class="resumen__valor" data-config-summary="llantas">Sin seleccionar</dd></div>
-        <div class="resumen__fila"><dt class="resumen__etiqueta">Tapicería</dt><dd class="resumen__valor" data-config-summary="tapiceria">Sin seleccionar</dd></div>
-        <div class="resumen__fila"><dt class="resumen__etiqueta">Accesorios</dt><dd class="resumen__valor" data-config-summary="accesorios">Sin seleccionar</dd></div>
       </dl>
       <p class="resumen__nota">La selección es orientativa. No se muestran precios ni disponibilidad.</p>
       <button class="boton boton--inactivo" type="button" disabled aria-describedby="resumen-nota">Continuar no disponible</button>

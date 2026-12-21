@@ -273,6 +273,19 @@ body {
   background : #100b14;
 }
 
+.pagina--financiacion .portada--financiacion {
+  grid-template-columns : minmax(0, 1fr);
+  min-height : 0;
+}
+
+.pagina--financiacion .portada--financiacion::before {
+  right : 0;
+}
+
+.pagina--financiacion .portada--financiacion .portada__contenido {
+  max-width : 56rem;
+}
+
 .portada::before {
   position : absolute;
   z-index : -1;
@@ -628,6 +641,39 @@ body {
   aspect-ratio : 1.55;
 }
 
+.pagina--configurador .configuracion__contenido .visor-llantas {
+  display : flex;
+  min-height : 0;
+  flex-direction : column;
+  align-items : center;
+  justify-content : center;
+  gap : .9rem;
+  aspect-ratio : auto;
+  padding : clamp(.75rem, 2vw, 1.25rem);
+  border-color : rgb(240 82 145 / 35%);
+  background :
+    radial-gradient(ellipse at 50% 35%, rgb(240 82 145 / 12%), transparent 58%),
+    linear-gradient(145deg, #28202f, #19151e 72%);
+}
+
+.visor-llantas__imagen {
+  width : min(100%, 22rem);
+  height : auto;
+  aspect-ratio : 3 / 4;
+  border : 1px solid rgb(255 255 255 / 12%);
+  border-radius : calc(var(--radio-panel) - .45rem);
+  background : #19151e;
+  object-fit : contain;
+  object-position : center;
+}
+
+.visor-llantas__pie {
+  width : fit-content;
+  max-width : 100%;
+  border-color : rgb(240 82 145 / 34%);
+  line-height : 1.45;
+}
+
 .cifras {
   display : grid;
   grid-template-columns : repeat(2, minmax(0, 1fr));
@@ -857,6 +903,10 @@ body {
   grid-template-columns : repeat(2, minmax(0, 1fr));
 }
 
+.pagina--financiacion .mosaico--beneficios {
+  grid-template-columns : repeat(3, minmax(0, 1fr));
+}
+
 .mosaico--servicios {
   grid-template-columns : repeat(2, minmax(0, 1fr));
 }
@@ -1082,7 +1132,7 @@ body {
 
 .pasos__lista {
   display : grid;
-  grid-template-columns : repeat(4, minmax(0, 1fr));
+  grid-template-columns : repeat(2, minmax(0, 1fr));
   gap : .35rem;
 }
 
@@ -1165,6 +1215,158 @@ body {
   grid-template-columns : minmax(0, 1.05fr) minmax(13rem, .95fr);
   align-items : start;
   gap : 1.2rem;
+}
+
+.visor-exterior {
+  min-width : 0;
+}
+
+.visor-exterior__vista-principal {
+  display : block;
+  width : 100%;
+  aspect-ratio : 16 / 10;
+  padding : .55rem;
+  overflow : hidden;
+  border : 1px solid var(--color-borde);
+  border-radius : var(--radio-panel);
+  background :
+    radial-gradient(ellipse at 50% 100%, rgb(240 82 145 / 14%), transparent 62%),
+    #19151e;
+  cursor : zoom-in;
+  transition : border-color var(--duracion-transicion) ease, box-shadow var(--duracion-transicion) ease, transform var(--duracion-transicion) ease;
+}
+
+.visor-exterior__vista-principal:hover {
+  border-color : rgb(240 82 145 / 72%);
+  box-shadow : 0 1rem 2.5rem rgb(0 0 0 / 28%), 0 0 1.5rem rgb(240 82 145 / 12%);
+  transform : translateY(-2px);
+}
+
+.visor-exterior__imagen {
+  width : 100%;
+  height : 100%;
+  object-fit : contain;
+  object-position : center;
+}
+
+.visor-exterior__dialogo[open] {
+  position : fixed;
+  inset : 50% auto auto 50%;
+  display : grid;
+  grid-template-rows : auto minmax(0, 1fr);
+  gap : 1.25rem;
+  width : min(64rem, calc(100% - 2rem));
+  max-width : none;
+  max-height : min(92dvh, 58rem);
+  margin : 0;
+  padding : clamp(1rem, 3vw, 2rem);
+  overflow : auto;
+  transform : translate(-50%, -50%);
+  border : 1px solid var(--color-borde);
+  border-radius : var(--radio-panel);
+  background :
+    radial-gradient(ellipse at 50% 0, rgb(101 42 79 / 24%), transparent 55%),
+    var(--color-panel);
+  color : var(--color-texto);
+  box-shadow : 0 1.5rem 5rem rgb(0 0 0 / 64%);
+}
+
+.visor-exterior__dialogo::backdrop {
+  background : rgb(10 7 13 / 82%);
+  backdrop-filter : blur(5px);
+}
+
+.visor-exterior__encabezado {
+  display : flex;
+  align-items : center;
+  justify-content : space-between;
+  gap : 1rem;
+  padding-bottom : 1rem;
+  border-bottom : 1px solid rgb(255 255 255 / 12%);
+}
+
+.visor-exterior__titulo {
+  color : var(--color-texto);
+  font-family : "Arial", "Trebuchet MS", system-ui, sans-serif;
+  font-size : clamp(1.25rem, 3vw, 1.8rem);
+  font-weight : 850;
+  letter-spacing : -.03em;
+}
+
+.visor-exterior__cerrar,
+.visor-exterior__control {
+  display : inline-flex;
+  min-height : 2.75rem;
+  align-items : center;
+  justify-content : center;
+  padding : .7rem 1rem;
+  border : 1px solid var(--color-borde);
+  border-radius : 999px;
+  background : var(--color-panel-claro);
+  color : var(--color-texto);
+  font-size : .88rem;
+  font-weight : 750;
+  line-height : 1.2;
+  transition : border-color var(--duracion-transicion) ease, background-color var(--duracion-transicion) ease, color var(--duracion-transicion) ease;
+}
+
+.visor-exterior__cerrar:hover,
+.visor-exterior__control:hover {
+  border-color : var(--color-magenta);
+  background : var(--color-panel-hover);
+}
+
+.visor-exterior__carrusel {
+  display : grid;
+  grid-template-columns : minmax(0, 1fr);
+  justify-items : center;
+  gap : 1rem;
+  min-width : 0;
+}
+
+.visor-exterior__imagen--diapositiva {
+  height : clamp(14rem, 58dvh, 42rem);
+  max-height : 100%;
+  padding : .5rem;
+  border : 1px solid rgb(255 255 255 / 10%);
+  border-radius : calc(var(--radio-panel) - .25rem);
+  background :
+    radial-gradient(ellipse at 50% 95%, rgb(240 82 145 / 12%), transparent 60%),
+    #15121a;
+}
+
+.visor-exterior__estado {
+  color : var(--color-suave);
+  font-size : .88rem;
+  font-weight : 650;
+  text-align : center;
+}
+
+.visor-exterior__controles {
+  display : flex;
+  flex-wrap : wrap;
+  justify-content : space-between;
+  gap : .75rem;
+  width : 100%;
+}
+
+.visor-exterior__control {
+  min-width : 8rem;
+}
+
+.visor-exterior__control--anterior::before {
+  content : "←";
+}
+
+.visor-exterior__control--siguiente::after {
+  content : "→";
+}
+
+.visor-exterior__control--anterior::before,
+.visor-exterior__control--siguiente::after {
+  margin-inline : .4rem;
+  font-size : 1.1em;
+  line-height : 1;
 }
 
 .opciones {
@@ -1255,15 +1457,26 @@ body {
   background : linear-gradient(135deg, #7d6a71, #38303a 52%, #d29e81);
 }
 
+.opcion__muestra--twilight-purple {
+  background : linear-gradient(145deg, #b49bca 0%, #7952A0 48%, #4f326e 100%);
+}
+
+.opcion__muestra--salmon-coral-pearl {
+  background : linear-gradient(145deg, #ffd1c6 0%, #FA8F7A 50%, #c95d55 100%);
+}
+
+.opcion__muestra--neon-coral-flame {
+  background : linear-gradient(145deg, #ffaaa0 0%, #FF6B61 50%, #c94343 100%);
+}
+
+.opcion__muestra--sunset-gold-metallic {
+  background : linear-gradient(145deg, #f8df83 0%, #D4AF37 50%, #987529 100%);
+}
+
 .opcion__muestra--llanta {
   border : 3px solid #aeb0b6;
   background : repeating-conic-gradient(#4d4b52 0 12deg, #aeb0b6 13deg 18deg, #34313a 19deg 30deg);
   box-shadow : inset 0 0 0 4px #25222a;
-}
-
-.opcion__muestra--tapiceria {
-  border-radius : .35rem;
-  background : repeating-linear-gradient(45deg, #51424b 0 .2rem, #8a737c .2rem .28rem);
 }
 
 .opcion__texto {
@@ -1465,6 +1678,10 @@ body {
     --espacio-seccion : 5rem;
   }
 
+  .pagina--financiacion .mosaico--beneficios {
+    grid-template-columns : repeat(2, minmax(0, 1fr));
+  }
+
   .cabecera {
     gap : 1rem;
     width : min(100% - 2.5rem, var(--ancho-contenido));
@@ -1646,6 +1863,10 @@ body {
     margin-top : 1.4rem;
   }
 
+  .pagina--financiacion .mosaico--beneficios {
+    grid-template-columns : minmax(0, 1fr);
+  }
+
   .tarjeta__contenido {
     padding : 1.2rem;
   }
@@ -1690,10 +1911,6 @@ body {
     border-radius : .9rem;
   }
 
-  .pasos__lista {
-    grid-template-columns : repeat(2, minmax(0, 1fr));
-  }
-
   .pasos__enlace {
     padding : .8rem .5rem;
     font-size : .78rem;
@@ -1722,6 +1939,36 @@ body {
 
   .configuracion__contenido {
     gap : 1rem;
+  }
+
+  .visor-exterior__dialogo[open] {
+    gap : 1rem;
+    width : calc(100% - 1rem);
+    max-height : 94dvh;
+    padding : 1rem;
+  }
+
+  .visor-exterior__encabezado {
+    gap : .6rem;
+  }
+
+  .visor-exterior__cerrar {
+    flex : 0 0 auto;
+    padding-inline : .8rem;
+  }
+
+  .visor-exterior__imagen--diapositiva {
+    height : clamp(11rem, 44dvh, 26rem);
+  }
+
+  .visor-exterior__controles {
+    gap : .6rem;
+  }
+
+  .visor-exterior__control {
+    min-width : 0;
+    flex : 1 1 8rem;
+    min-height : 3rem;
   }
 
   .configuracion__contenido .recurso-visual--configurador {
@@ -1759,6 +2006,16 @@ body {
   width : 100%;
   padding : 0;
   background : var(--color-fondo);
+}
+
+.pagina--financiacion,
+.pagina--financiacion * {
+  hyphens : none;
+  -webkit-hyphens : none;
+}
+
+.pagina--financiacion {
+  overflow-wrap : anywhere;
 }
 
 .contenido--tecnologia h1,

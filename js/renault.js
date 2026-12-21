@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const configCategories = ['exterior', 'llantas', 'tapiceria', 'accesorios'];
+  const configCategories = ['exterior', 'llantas'];
   const financeRules = {
     entrada: { label: 'Entrada', integer: false },
     plazo: { label: 'Plazo', integer: true },
@@ -58,6 +58,272 @@
 
       updateConfigSummary(category);
     });
+  };
+
+  const initializeWheelPreview = () => {
+    const choices = Array.from(
+      document.querySelectorAll('[data-config-choice="llantas"]')
+    );
+
+    if (choices.length === 0) {
+      return;
+    }
+
+    const preview = document.querySelector('[data-llanta-preview]');
+    const caption = document.querySelector('[data-llanta-caption]');
+
+    if (
+      !(preview instanceof HTMLImageElement) ||
+      !(caption instanceof HTMLElement) ||
+      choices.some((choice) =>
+        !(choice instanceof HTMLInputElement) ||
+        choice.type !== 'radio' ||
+        !choice.dataset.llantaImagen ||
+        !choice.dataset.llantaAlt ||
+        !getVisibleLabel(choice)
+      )
+    ) {
+      console.error('Faltan elementos válidos para la vista previa de llantas.');
+      return;
+    }
+
+    const renderChoice = (choice) => {
+      preview.src = choice.dataset.llantaImagen;
+      preview.alt = choice.dataset.llantaAlt;
+      caption.textContent = getVisibleLabel(choice);
+    };
+
+    choices.forEach((choice) => {
+      choice.addEventListener('change', () => {
+        if (choice.checked) {
+          renderChoice(choice);
+        }
+      });
+    });
+
+    const selectedChoice = choices.find((choice) => choice.checked);
+
+    if (!selectedChoice) {
+      console.error('No hay una opción de llantas seleccionada.');
+      return;
+    }
+
+    renderChoice(selectedChoice);
+  };
+
+  const initializeExteriorGallery = () => {
+    const galleryHooks = [
+      '[data-exterior-open]',
+      '[data-exterior-preview]',
+      '[data-exterior-dialog]',
+      '[data-exterior-title]',
+      '[data-exterior-close]',
+      '[data-exterior-slide]',
+      '[data-exterior-position]',
+      '[data-exterior-prev]',
+      '[data-exterior-next]'
+    ];
+    const hasGalleryHooks = galleryHooks.some((selector) =>
+      document.querySelector(selector)
+    );
+
+    if (!hasGalleryHooks) {
+      return;
+    }
+
+    const openButton = document.querySelector('[data-exterior-open]');
+    const preview = document.querySelector('[data-exterior-preview]');
+    const dialog = document.querySelector('[data-exterior-dialog]');
+    const title = document.querySelector('[data-exterior-title]');
+    const closeButton = document.querySelector('[data-exterior-close]');
+    const slide = document.querySelector('[data-exterior-slide]');
+    const position = document.querySelector('[data-exterior-position]');
+    const previousButton = document.querySelector('[data-exterior-prev]');
+    const nextButton = document.querySelector('[data-exterior-next]');
+    const choices = Array.from(
+      document.querySelectorAll('[data-config-choice="exterior"]')
+    );
+
+    if (
+      !(openButton instanceof HTMLButtonElement) ||
+      !(preview instanceof HTMLImageElement) ||
+      !(dialog instanceof HTMLDialogElement) ||
+      !(title instanceof HTMLElement) ||
+      !(closeButton instanceof HTMLButtonElement) ||
+      !(slide instanceof HTMLImageElement) ||
+      !(position instanceof HTMLElement) ||
+      !(previousButton instanceof HTMLButtonElement) ||
+      !(nextButton instanceof HTMLButtonElement) ||
+      choices.length === 0 ||
+      choices.some((choice) =>
+        !(choice instanceof HTMLInputElement) || choice.type !== 'radio'
+      )
+    ) {
+      console.error('Faltan elementos válidos para la galería exterior.');
+      return;
+    }
+
+    const views = [
+      { label: 'Frontal', description: 'frontal', attribute: 'exteriorFrontal' },
+      { label: 'Perfil', description: 'de perfil', attribute: 'exteriorPerfil' },
+      {
+        label: 'Perspectiva',
+        description: 'en perspectiva',
+        attribute: 'exteriorPerspectiva'
+      },
+      { label: 'Posterior', description: 'posterior', attribute: 'exteriorPosterior' }
+    ];
+    const incompleteChoice = choices.find((choice) =>
+      views.some((view) => !choice.dataset[view.attribute]) ||
+      !getVisibleLabel(choice)
+    );
+
+    if (incompleteChoice) {
+      console.error('Una opción exterior no tiene color o imágenes completas.');
+      return;
+    }
+
+    if (
+      typeof dialog.showModal !== 'function' ||
+      typeof dialog.close !== 'function'
+    ) {
+      console.error('El navegador no admite el diálogo modal de la galería.');
+      return;
+    }
+
+    let activeViewIndex = 2;
+
+    const getSelectedChoice = () =>
+      choices.find((choice) => choice.checked);
+
+    const getColorName = (choice) => {
+      const label = getVisibleLabel(choice);
+      const separatorIndex = label.indexOf(' - ');
+      return separatorIndex === -1
+        ? label
+        : label.slice(0, separatorIndex).trim();
+    };
+
+    const renderView = (choice, viewIndex) => {
+      const view = views[viewIndex];
+
+      if (!view) {
+        console.error('No se pudo encontrar la vista exterior seleccionada.');
+        return false;
+      }
+
+      const imageSource = choice.dataset[view.attribute];
+      const previewSource = choice.dataset[views[2].attribute];
+
+      if (!imageSource || !previewSource) {
+        console.error('No se pudo encontrar la imagen de la vista exterior.');
+        return false;
+      }
+
+      const colorName = getColorName(choice);
+      preview.src = previewSource;
+      preview.alt =
+        `Renault Clio Sunset Coast en color ${colorName}, vista en perspectiva`;
+      slide.src = imageSource;
+      slide.alt =
+        `Renault Clio Sunset Coast en color ${colorName}, vista ${view.description}`;
+      title.textContent = colorName;
+      position.textContent =
+        `Vista ${viewIndex + 1} de ${views.length}: ${view.label} — ${colorName}`;
+      openButton.setAttribute(
+        'aria-label',
+        `Abrir las cuatro vistas exteriores del color ${colorName}`
+      );
+
+      const carousel = dialog.querySelector('[aria-roledescription="carrusel"]');
+      if (carousel) {
+        carousel.setAttribute(
+          'aria-label',
+          `Vistas del color exterior ${colorName}`
+        );
+      }
+
+      return true;
+    };
+
+    const renderSelectedView = (viewIndex) => {
+      const selectedChoice = getSelectedChoice();
+
+      if (!selectedChoice) {
+        console.error('Selecciona un color antes de mostrar la galería exterior.');
+        return false;
+      }
+
+      return renderView(selectedChoice, viewIndex);
+    };
+
+    const moveView = (direction) => {
+      activeViewIndex =
+        (activeViewIndex + direction + views.length) % views.length;
+      renderSelectedView(activeViewIndex);
+    };
+
+    choices.forEach((choice) => {
+      choice.addEventListener('change', () => {
+        if (!choice.checked) {
+          return;
+        }
+
+        renderView(choice, dialog.open ? activeViewIndex : 2);
+      });
+    });
+
+    openButton.addEventListener('click', () => {
+      activeViewIndex = 2;
+
+      if (!renderSelectedView(activeViewIndex)) {
+        return;
+      }
+
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    });
+
+    closeButton.addEventListener('click', () => {
+      if (dialog.open) {
+        dialog.close();
+      }
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      const target = event.target;
+      const controlHandlesEscape =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLSelectElement ||
+        target instanceof HTMLTextAreaElement ||
+        (target instanceof HTMLElement && target.isContentEditable);
+
+      if (
+        event.key === 'Escape' &&
+        dialog.open &&
+        !event.defaultPrevented &&
+        !controlHandlesEscape
+      ) {
+        dialog.close();
+      }
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog && dialog.open) {
+        dialog.close();
+      }
+    });
+
+    previousButton.addEventListener('click', () => moveView(-1));
+    nextButton.addEventListener('click', () => moveView(1));
+
+    const selectedChoice = getSelectedChoice();
+    if (selectedChoice) {
+      renderView(selectedChoice, activeViewIndex);
+    } else {
+      console.error('No hay un color exterior seleccionado para la galería.');
+    }
   };
 
   const getFinanceIssue = (field, rule) => {
@@ -401,6 +667,8 @@
 
   const initialize = () => {
     initializeConfigurator();
+    initializeWheelPreview();
+    initializeExteriorGallery();
     initializeFinanceForm();
     initializeFigureReveal();
     initializeScrollVideo();
